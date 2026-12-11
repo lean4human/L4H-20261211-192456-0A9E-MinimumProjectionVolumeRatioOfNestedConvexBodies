@@ -24,6 +24,30 @@
           "value": "在给定原体积比的条件下，确定嵌套紧凸集正交投影体积比在任意正投影维数和正余维下的尖锐下界，并断言该下界可以达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The prescribed ratio may be zero, witnessed by a lower-dimensional inner set, or one, witnessed by identical inner and outer sets. The outer volume and its projected volume remain strictly positive in both cases.",
+        "correspondence": {
+          "conclusion": "At each permitted ratio and dimension pair, the power of the binomial-tail parameter is the least projected ratio, with both a universal bound and an attaining example.",
+          "correspondence": "An orthonormal row matrix identifies any projection subspace with real coordinate space by an isometry. Finite real coordinate volume represents the ambient and intrinsic Lebesgue volumes used by the source.",
+          "definitions": "The sets are compact and convex in finite-dimensional real Euclidean space. Projection is encoded by dot products with an orthonormal basis, and the volume of the image is measured in that basis.",
+          "hypotheses": "The dimensions of the image and orthogonal complement are positive. The prescribed ambient ratio lies in the closed unit interval, the sets are nested, and the outer volume is positive.",
+          "reviewer": "site-review-HW0agGV4kxz0Fq066bt3lIRAgLDbtKuxcjLClN2UEsk",
+          "scope": "The statement is the general question on Appendix C page ten. Proposition Ten covers the planar case and Conjecture Eleven independently formulates the codimension-one case. The archived two-qubit result answers Conjecture Eight.",
+          "source_statement": "The question preceding Proposition Ten on page ten of Appendix C asks for the minimum projected volume ratio at a fixed ambient ratio. The closing lines on page eleven return explicitly to the general problem."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums, binomial coefficients, natural powers of real numbers, compact convex sets, Lebesgue volume, orthonormal row equations and least elements. The derivation uses section volumes and the Brunn–Minkowski inequality.",
+        "domains": "The dimensions are positive integers. The prescribed ratio and the auxiliary parameter range over the closed real unit interval. Projected ratios are real numbers.",
+        "evidence": {
+          "audit_sha256": "adddf07ea5c1f54e3f9e7c7426ef03183a10486e388aa45cb243c358bdc4840f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a995c82de9b31d877955177d6a9efdb0318c2ee626cf164ef8088de812fdd7b8"
+        },
+        "nonvacuity": "Unit boxes and their coordinate compressions realize every admissible ambient ratio. The truncated convex body from the accompanying derivation witnesses the least projected ratio and includes both endpoint cases.",
+        "preparer": "site-publication-2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
+        "reviewer": "site-review-HW0agGV4kxz0Fq066bt3lIRAgLDbtKuxcjLClN2UEsk",
+        "source_sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45",
+        "target_digest": "2bd31e5c51fc535b8ada992408b3dc368ee431e21003ea3bfa3f239cc1a4ad29"
+      },
       "source": {
         "authors": [
           "Timo Simnacher",
@@ -37,7 +61,7 @@
         "revision": "2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
         "sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bd31e5c51fc535b8ada992408b3dc368ee431e21003ea3bfa3f239cc1a4ad29"
     }
   }
