@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192456-0A9E-MinimumProjectionVolumeRatioOfNestedConvexBodies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $d$, $\\ell$ and $t$ as above, what is the least value of $\\operatorname{vol}_d(P_EK)/\\operatorname{vol}_d(P_EL)$ over all such pairs and subspaces?\n\nThe target gives the exact minimum as $a^d$, where $a$ is the unique solution in $[0,1]$ of\n$$\nt=\\sum_{j=d}^{d+\\ell}\\binom{d+\\ell}{j}a^j(1-a)^{d+\\ell-j}.\n$$\nThus every admissible pair and projection has ratio at least $a^d$, and for each choice of $d$, $\\ell$ and $t$ some admissible pair and projection attain it. The formula comes from a section-volume argument for the question posed in the cited paper.",
+          "title": "Minimum projection volume ratio of nested convex bodies",
+          "value": "Determines the exact sharp lower bound for projected volume ratios of nested compact convex sets at a prescribed ambient volume ratio, in every positive projection dimension and codimension. The target includes attainment."
+        },
+        "zh": {
+          "statement": "对每组满足上述条件的 $d$、$\\ell$ 和 $t$，当凸集对和投影子空间遍历上述范围时，$\\operatorname{vol}_d(P_EK)/\\operatorname{vol}_d(P_EL)$ 的最小值是多少？\n\n目标断言精确的最小值为 $a^d$，其中 $a$ 是下式在 $[0,1]$ 中的唯一解。\n$$\nt=\\sum_{j=d}^{d+\\ell}\\binom{d+\\ell}{j}a^j(1-a)^{d+\\ell-j}.\n$$\n也就是说，每组容许的凸集对及投影的体积比均不小于 $a^d$，并且对每组 $d$、$\\ell$ 和 $t$ 都有容许的凸集对及投影达到该值。该公式由对所引论文提出的问题作截面体积分析得到。",
+          "title": "嵌套凸体的最小投影体积比",
+          "value": "在给定原体积比的条件下，确定嵌套紧凸集正交投影体积比在任意正投影维数和正余维下的尖锐下界，并断言该下界可以达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timo Simnacher",
+          "Jakub Czartowski",
+          "Konrad Szymański",
+          "Karol Życzkowski"
+        ],
+        "locator": "Appendix C, page ten, the geometric question immediately before Proposition Ten.",
+        "path": "README.md",
+        "prior_credit": "Simnacher, Czartowski, Szymański and Życzkowski posed the general problem and proved the planar case. They stated the sharp hyperplane bound as Conjecture Eleven.",
+        "revision": "2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
+        "sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45"
+      },
+      "state": "preparing",
+      "target_digest": "2bd31e5c51fc535b8ada992408b3dc368ee431e21003ea3bfa3f239cc1a4ad29"
+    }
+  }
 }
