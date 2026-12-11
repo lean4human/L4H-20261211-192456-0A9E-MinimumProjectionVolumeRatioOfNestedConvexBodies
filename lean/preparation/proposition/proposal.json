@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d,\\ell\\ge 1$ be integers and $t\\in[0,1]$.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (d l : ℕ), 0 < d → 0 < l → ∀ t ∈ Set.Icc (0 : ℝ) 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider all compact convex sets $K\\subseteq L\\subseteq\\mathbb R^{d+\\ell}$ with $\\operatorname{vol}_{d+\\ell}(L)>0$ and $\\operatorname{vol}_{d+\\ell}(K)/\\operatorname{vol}_{d+\\ell}(L)=t$.",
+      "id": "nested-compact-convex-sets",
+      "lean_fragment": "        {r : ℝ |\n          ∃ (K L : Set (Fin (d + l) → ℝ)) (u : Fin d → Fin (d + l) → ℝ),\n            let project : (Fin (d + l) → ℝ) → (Fin d → ℝ) := fun x i =>\n              Finset.sum Finset.univ (fun j : Fin (d + l) => u i j * x j)\n            let outerVolume := (MeasureTheory.volume L).toReal\n            let projectedOuterVolume := (MeasureTheory.volume (project '' L)).toReal\n            IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n              (∀ i j : Fin d,\n                Finset.sum Finset.univ (fun m : Fin (d + l) => u i m * u j m) =\n                  if i = j then 1 else 0) ∧\n              0 < outerVolume ∧ (MeasureTheory.volume K).toReal / outerVolume = t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider every $d$-dimensional linear subspace $E$ and its orthogonal projection $P_E$. Write $\\operatorname{vol}_{d+\\ell}$ for ambient Euclidean volume and $\\operatorname{vol}_d$ for intrinsic Euclidean volume on $E$. Positive volume of $L$ ensures positive volume of $P_EL$.",
+      "id": "orthogonal-projection-and-volumes",
+      "lean_fragment": "          ∃ (K L : Set (Fin (d + l) → ℝ)) (u : Fin d → Fin (d + l) → ℝ),\n            let project : (Fin (d + l) → ℝ) → (Fin d → ℝ) := fun x i =>\n              Finset.sum Finset.univ (fun j : Fin (d + l) => u i j * x j)\n            let outerVolume := (MeasureTheory.volume L).toReal\n            let projectedOuterVolume := (MeasureTheory.volume (project '' L)).toReal\n            IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n              (∀ i j : Fin d,\n                Finset.sum Finset.univ (fun m : Fin (d + l) => u i m * u j m) =\n                  if i = j then 1 else 0) ∧\n              0 < outerVolume ∧ (MeasureTheory.volume K).toReal / outerVolume = t ∧\n              0 < projectedOuterVolume ∧\n              r = (MeasureTheory.volume (project '' K)).toReal / projectedOuterVolume}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target gives the exact minimum as $a^d$, where $a$ is the unique solution in $[0,1]$ of\n$$\nt=\\sum_{j=d}^{d+\\ell}\\binom{d+\\ell}{j}a^j(1-a)^{d+\\ell-j}.\n$$",
+      "id": "inverse-binomial-tail",
+      "lean_fragment": "    let ambientRatio : ℝ → ℝ := fun a =>\n      Finset.sum (Finset.Icc d (d + l)) (fun j =>\n        (Nat.choose (d + l) j : ℝ) * a ^ j * (1 - a) ^ (d + l - j))\n    ∃ a ∈ Set.Icc (0 : ℝ) 1, ambientRatio a = t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every admissible pair and projection has ratio at least $a^d$, and for each choice of $d$, $\\ell$ and $t$ some admissible pair and projection attain it.",
+      "id": "sharp-minimum-and-attainment",
+      "lean_fragment": "      IsLeast\n        {r : ℝ |\n          ∃ (K L : Set (Fin (d + l) → ℝ)) (u : Fin d → Fin (d + l) → ℝ),\n            let project : (Fin (d + l) → ℝ) → (Fin d → ℝ) := fun x i =>\n              Finset.sum Finset.univ (fun j : Fin (d + l) => u i j * x j)\n            let outerVolume := (MeasureTheory.volume L).toReal\n            let projectedOuterVolume := (MeasureTheory.volume (project '' L)).toReal\n            IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n              (∀ i j : Fin d,\n                Finset.sum Finset.univ (fun m : Fin (d + l) => u i m * u j m) =\n                  if i = j then 1 else 0) ∧\n              0 < outerVolume ∧ (MeasureTheory.volume K).toReal / outerVolume = t ∧\n              0 < projectedOuterVolume ∧\n              r = (MeasureTheory.volume (project '' K)).toReal / projectedOuterVolume}\n        (a ^ d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the minimum as a power of a parameter determined by a binomial tail equation. It requires the lower bound for every admissible projection and attainment for each prescribed ratio.",
+      "credit": "Timo Simnacher, Jakub Czartowski, Konrad Szymański and Karol Życzkowski pose the general question in Appendix C, prove the planar case and state the sharp hyperplane conjecture. The accompanying section volume derivation supplies the general expression.",
+      "motivation": "Removing independent measurement directions leads to projections of nested convex sets. The problem asks how small the projected volume ratio can be when the ambient ratio and both dimensions are prescribed.",
+      "statement": "For each $d$, $\\ell$ and $t$ as above, what is the least value of $\\operatorname{vol}_d(P_EK)/\\operatorname{vol}_d(P_EL)$ over all such pairs and subspaces?\n\nThe target gives the exact minimum as $a^d$, where $a$ is the unique solution in $[0,1]$ of\n$$\nt=\\sum_{j=d}^{d+\\ell}\\binom{d+\\ell}{j}a^j(1-a)^{d+\\ell-j}.\n$$\nThus every admissible pair and projection has ratio at least $a^d$, and for each choice of $d$, $\\ell$ and $t$ some admissible pair and projection attain it. The formula comes from a section-volume argument for the question posed in the cited paper.",
+      "title": "Minimum projection volume ratio of nested convex bodies"
+    },
+    "zh": {
+      "contribution": "目标把精确最小值写成由二项式尾和方程确定的参数的幂，要求每组容许凸集和投影满足下界，并且对每组固定参数都有达到该值的实例。",
+      "credit": "Timo Simnacher、Jakub Czartowski、Konrad Szymański 和 Karol Życzkowski在原文附录提出一般问题，证明平面情形并提出超平面情形的尖锐猜想。随附的截面体积推导给出一般情形的表达式。",
+      "motivation": "去掉独立的测量方向会产生嵌套紧凸集的低维正交投影。给定投影维数、余维以及原体积比，原问题要求确定投影体积比可以小到什么程度。",
+      "statement": "对每组满足上述条件的 $d$、$\\ell$ 和 $t$，当凸集对和投影子空间遍历上述范围时，$\\operatorname{vol}_d(P_EK)/\\operatorname{vol}_d(P_EL)$ 的最小值是多少？\n\n目标断言精确的最小值为 $a^d$，其中 $a$ 是下式在 $[0,1]$ 中的唯一解。\n$$\nt=\\sum_{j=d}^{d+\\ell}\\binom{d+\\ell}{j}a^j(1-a)^{d+\\ell-j}.\n$$\n也就是说，每组容许的凸集对及投影的体积比均不小于 $a^d$，并且对每组 $d$、$\\ell$ 和 $t$ 都有容许的凸集对及投影达到该值。该公式由对所引论文提出的问题作截面体积分析得到。",
+      "title": "嵌套凸体的最小投影体积比"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192456-0A9E-MinimumProjectionVolumeRatioOfNestedConvexBodies",
+  "review_scope": {
+    "boundary_cases": "The prescribed ratio may be zero, witnessed by a lower-dimensional inner set, or one, witnessed by identical inner and outer sets. The outer volume and its projected volume remain strictly positive in both cases.",
+    "correspondence": {
+      "conclusion": "At each permitted ratio and dimension pair, the power of the binomial-tail parameter is the least projected ratio, with both a universal bound and an attaining example.",
+      "correspondence": "An orthonormal row matrix identifies any projection subspace with real coordinate space by an isometry. Finite real coordinate volume represents the ambient and intrinsic Lebesgue volumes used by the source.",
+      "definitions": "The sets are compact and convex in finite-dimensional real Euclidean space. Projection is encoded by dot products with an orthonormal basis, and the volume of the image is measured in that basis.",
+      "hypotheses": "The dimensions of the image and orthogonal complement are positive. The prescribed ambient ratio lies in the closed unit interval, the sets are nested, and the outer volume is positive.",
+      "reviewer": "site-review-HW0agGV4kxz0Fq066bt3lIRAgLDbtKuxcjLClN2UEsk",
+      "scope": "The statement is the general question on Appendix C page ten. Proposition Ten covers the planar case and Conjecture Eleven independently formulates the codimension-one case. The archived two-qubit result answers Conjecture Eight.",
+      "source_statement": "The question preceding Proposition Ten on page ten of Appendix C asks for the minimum projected volume ratio at a fixed ambient ratio. The closing lines on page eleven return explicitly to the general problem."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sums, binomial coefficients, natural powers of real numbers, compact convex sets, Lebesgue volume, orthonormal row equations and least elements. The derivation uses section volumes and the Brunn–Minkowski inequality.",
+    "domains": "The dimensions are positive integers. The prescribed ratio and the auxiliary parameter range over the closed real unit interval. Projected ratios are real numbers.",
+    "nonvacuity": "Unit boxes and their coordinate compressions realize every admissible ambient ratio. The truncated convex body from the accompanying derivation witnesses the least projected ratio and includes both endpoint cases.",
+    "preparer": "site-publication-2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
+    "reviewer": "site-review-HW0agGV4kxz0Fq066bt3lIRAgLDbtKuxcjLClN2UEsk",
+    "source_sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45",
+    "target_digest": "2bd31e5c51fc535b8ada992408b3dc368ee431e21003ea3bfa3f239cc1a4ad29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timo Simnacher",
+      "Jakub Czartowski",
+      "Konrad Szymański",
+      "Karol Życzkowski"
+    ],
+    "locator": "Appendix C, page ten, the geometric question immediately before Proposition Ten.",
+    "path": "README.md",
+    "prior_credit": "Simnacher, Czartowski, Szymański and Życzkowski posed the general problem and proved the planar case. They stated the sharp hyperplane bound as Conjecture Eleven.",
+    "revision": "2f49e6d02f9bbcbfa466502c38d8f0a09a2a1af5",
+    "sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45"
+  },
+  "source_digest": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45",
+  "sources": {
+    "README.md": {
+      "sha256": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d l : ℕ), 0 < d → 0 < l → ∀ t ∈ Set.Icc (0 : ℝ) 1,\n    let ambientRatio : ℝ → ℝ := fun a =>\n      Finset.sum (Finset.Icc d (d + l)) (fun j =>\n        (Nat.choose (d + l) j : ℝ) * a ^ j * (1 - a) ^ (d + l - j))\n    ∃ a ∈ Set.Icc (0 : ℝ) 1, ambientRatio a = t ∧\n      IsLeast\n        {r : ℝ |\n          ∃ (K L : Set (Fin (d + l) → ℝ)) (u : Fin d → Fin (d + l) → ℝ),\n            let project : (Fin (d + l) → ℝ) → (Fin d → ℝ) := fun x i =>\n              Finset.sum Finset.univ (fun j : Fin (d + l) => u i j * x j)\n            let outerVolume := (MeasureTheory.volume L).toReal\n            let projectedOuterVolume := (MeasureTheory.volume (project '' L)).toReal\n            IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n              (∀ i j : Fin d,\n                Finset.sum Finset.univ (fun m : Fin (d + l) => u i m * u j m) =\n                  if i = j then 1 else 0) ∧\n              0 < outerVolume ∧ (MeasureTheory.volume K).toReal / outerVolume = t ∧\n              0 < projectedOuterVolume ∧\n              r = (MeasureTheory.volume (project '' K)).toReal / projectedOuterVolume}\n        (a ^ d)\n",
+    "state": "preparing",
+    "target_digest": "2bd31e5c51fc535b8ada992408b3dc368ee431e21003ea3bfa3f239cc1a4ad29"
+  },
+  "target_id": "proposition"
+}
