@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval includes zero and one. Positive dimensions exclude a zero-dimensional image and leave at least one omitted direction.",
+      "clause": "parameters",
+      "conclusion": "The exact-minimum obligation applies separately to each such dimension pair and prescribed ratio.",
+      "definitions": "The ambient dimension is the sum of the projection dimension and codimension, as obtained by taking the orthogonal complement of the omitted directions.",
+      "dependencies": "The natural numbers encode the integer dimensions and the closed real interval encodes the permissible ratios of nested sets.",
+      "hypotheses": "Both dimension inequalities precede the volume-ratio parameter. Membership in the closed real interval imposes its two numerical bounds.",
+      "nonvacuity": "A unit box and its compression in one coordinate give admissible compact convex pairs realizing each prescribed ratio.",
+      "quantifiers": "The target quantifies over every positive natural projection dimension and positive natural codimension, then over every real ratio in the closed unit interval.",
+      "scope_and_credit": "Appendix C poses the general problem on page ten. The planar result and the hyperplane conjecture have their own narrower dimension ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An inner slice is compact, convex, and can have zero ambient volume. Equality of the two sets realizes input one.",
+      "clause": "nested-compact-convex-sets",
+      "conclusion": "These clauses select exactly the nested pairs at the prescribed ambient volume ratio for the subsequent minimization.",
+      "definitions": "Finite real coordinates represent the ambient Euclidean space. The two set predicates express compactness and real convexity for both the inner and outer sets.",
+      "dependencies": "Compact sets are measurable and have finite Lebesgue volume, so taking the real value of the measure preserves the quotients.",
+      "hypotheses": "Set inclusion places the inner set inside the outer set. The real outer volume is positive, and the quotient of inner and outer volumes is exactly the input ratio.",
+      "nonvacuity": "Compression of the first coordinate interval of a unit box attains every input ratio while the outer volume stays one.",
+      "quantifiers": "For a fixed input ratio the candidate set ranges over all pairs of subsets of the real coordinate space satisfying the stated conditions.",
+      "scope_and_credit": "The original authors explicitly describe convex bodies as compact convex sets. Their proof of Proposition Ten explicitly optimizes over possible nested pairs at a fixed ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The projected inner set may have zero intrinsic volume. The positive outer denominator makes the real quotient valid at both endpoints.",
+      "clause": "orthogonal-projection-and-volumes",
+      "conclusion": "The image quotient uses the inner set in the numerator and the outer set in the denominator, both measured in the projection dimension.",
+      "definitions": "Taking row dot products gives orthogonal projection onto the row space followed by isometric coordinates in the image space.",
+      "dependencies": "The volume on finite real coordinates is Euclidean Lebesgue volume, and isometric coordinates preserve intrinsic volume on the image.",
+      "hypotheses": "The orthonormality equations give unit row norms and zero off-diagonal inner products. Positive ambient outer volume implies positive projected outer volume.",
+      "nonvacuity": "Every subspace of the required dimension has an orthonormal basis. A positive-volume outer compact convex set contains a ball whose projection contains a ball in the image.",
+      "quantifiers": "The ratio set ranges over every matrix of orthonormal rows of the prescribed size, for each admissible pair of sets.",
+      "scope_and_credit": "Appendix C projects to the orthogonal complement of the omitted directions. Choosing a basis in that complement gives the equivalent row-coordinate expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For input zero the parameter is zero, and for input one it is one. Raising either to the positive projection dimension gives the corresponding endpoint minimum.",
+      "clause": "inverse-binomial-tail",
+      "conclusion": "The equation determines a single parameter because the tail is strictly increasing on the closed interval. Lean uses existence of the parameter satisfying the equation.",
+      "definitions": "The inclusive finite sum starts at the projection dimension and ends at the ambient dimension. It uses the ambient binomial coefficient and complementary powers.",
+      "dependencies": "The two finite sums agree term by term after casting the natural binomial coefficients to reals. The parameter uniqueness follows from the displayed polynomial.",
+      "hypotheses": "The two positive dimensions ensure that the stated binomial tail takes zero at the left endpoint and one at the right endpoint.",
+      "nonvacuity": "The normalized integral in the accompanying derivation has strictly positive density on the open unit interval and gives a parameter for every prescribed ratio.",
+      "quantifiers": "For each input ratio and dimension pair the body of the target chooses a real parameter in the closed unit interval satisfying the displayed equation.",
+      "scope_and_credit": "The general binomial expression is supplied by the accompanying section-volume derivation. Its planar and hyperplane specializations agree with the cited formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero endpoint admits a slice whose image is a point. At the unit endpoint the full outer set can serve as the inner set.",
+      "clause": "sharp-minimum-and-attainment",
+      "conclusion": "The target gives the exact smallest projected inner-to-outer ratio. Membership supplies attainability and comparison with every member supplies the universal lower bound.",
+      "definitions": "Being the least element of the real ratio set means membership and being a lower bound. The candidate value is the parameter raised to the projection dimension.",
+      "dependencies": "Least-element membership requires actual witnesses to the ratio. The hand derivation uses the Brunn–Minkowski inequality and integration of section volumes.",
+      "hypotheses": "Membership uses precisely the compactness, convexity, inclusion, orthonormality, positive denominators, and fixed ambient quotient stipulated in the preceding clauses.",
+      "nonvacuity": "The accompanying derivation exhibits a convex ball-fiber construction and its radial truncation, giving the prescribed ambient ratio and attaining the projected ratio.",
+      "quantifiers": "At each fixed dimension pair and prescribed ratio, the lower bound applies to every admissible pair and projection, and attainment requires one such pair and projection.",
+      "scope_and_credit": "The least-element claim formulates the exact value sought in the original general question. The paper credits its authors with proving the planar case and proposing the sharp hyperplane case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a995c82de9b31d877955177d6a9efdb0318c2ee626cf164ef8088de812fdd7b8",
+  "repository": "lean4human/L4H-20261211-192456-0A9E-MinimumProjectionVolumeRatioOfNestedConvexBodies",
+  "reviewer_operation": "site-review-HW0agGV4kxz0Fq066bt3lIRAgLDbtKuxcjLClN2UEsk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix C first asks for the least orthogonal projection volume ratio over nested compact convex sets at fixed ambient ratio and fixed dimensions. The frozen statement specifies the exact value through the binomial tail equation, and Lean requires that value to belong to the ratio set and to bound every member from below. Orthonormal coordinates preserve the intrinsic volume of each image. The tail is strictly increasing on the stated interval, so its equation specifies the unique parameter described in the manuscript. The authors prove the planar case and propose the sharp hyperplane bound. The accompanying section-volume derivation supplies the general expression.",
+  "source_digest": "0c6e2c96ebabc1f2a4a2fa59cd75a5c866f091424461952ee0368c3fe2c0ae45",
+  "target_id": "proposition"
+}
